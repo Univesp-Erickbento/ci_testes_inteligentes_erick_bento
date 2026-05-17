@@ -1,0 +1,34 @@
+# Dependências
+node_modules/
+
+# Relatórios e resultados do Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Arquivos de ambiente
+.env
+.env.local
+.env.test
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# IDEs/Editores
+.vscode/
+.idea/
+
+# Screenshots e vídeos
+/videos/
+/screenshots/
+
+# Cache
+.cache/
