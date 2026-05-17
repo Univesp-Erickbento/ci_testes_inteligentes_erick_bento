@@ -1,27 +1,25 @@
 const { test, expect } = require('@playwright/test');
 
-test('login com sucesso', async ({ page }) => {
+test('teste inteligente de login', async ({ page }) => {
   await page.goto('https://www.saucedemo.com/');
 
-  await page.fill('[data-test="username"]', 'standard_user');
-  await page.fill('[data-test="password"]', 'secret_sauce');
+  await page.getByPlaceholder('Username').fill('standard_user');
+  await page.getByPlaceholder('Password').fill('secret_sauce');
 
-  await page.click('[data-test="login-button"]');
+  await page.getByRole('button', { name: 'Login' }).click();
 
-  await expect(page).toHaveURL(/inventory/);
+  await expect(page.locator('.title')).toContainText('Products');
 });
 
-test('adicionar produto ao carrinho', async ({ page }) => {
+test('teste inteligente de navegação', async ({ page }) => {
   await page.goto('https://www.saucedemo.com/');
 
-  await page.fill('[data-test="username"]', 'standard_user');
-  await page.fill('[data-test="password"]', 'secret_sauce');
+  await page.getByPlaceholder('Username').fill('standard_user');
+  await page.getByPlaceholder('Password').fill('secret_sauce');
 
-  await page.click('[data-test="login-button"]');
+  await page.getByRole('button', { name: 'Login' }).click();
 
-  await page.click('[data-test="add-to-cart-sauce-labs-backpack"]');
+  await page.getByText('Sauce Labs Bike Light').click();
 
-  const badge = page.locator('.shopping_cart_badge');
-
-  await expect(badge).toHaveText('1');
+  await expect(page.locator('.inventory_details_name')).toContainText('Bike Light');
 });
